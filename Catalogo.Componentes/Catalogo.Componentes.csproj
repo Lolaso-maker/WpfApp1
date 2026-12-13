@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+      Práctica 4 · Biblioteca de controles de usuario WPF.
+      Contiene el componente TarjetaJuego. Al estar en la solución y referenciada
+      por WpfApp1, Visual Studio la muestra en el Cuadro de herramientas
+      (sección «Catalogo.Componentes Controls») después de compilar.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Catalogo.Componentes</RootNamespace>
+    <AssemblyName>Catalogo.Componentes</AssemblyName>
+    <!-- Genera el XML con los comentarios /// para que se vean en IntelliSense -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

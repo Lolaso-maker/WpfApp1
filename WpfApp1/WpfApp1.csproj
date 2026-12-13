@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -11,6 +11,20 @@
   <ItemGroup>
     <!-- Conector oficial de MySQL para .NET (Práctica 3: acceso a BBDD) -->
     <PackageReference Include="MySql.Data" Version="9.7.0" />
+
+    <!-- Práctica 4: reconocimiento y síntesis de voz (interfaz natural, solo Windows) -->
+    <PackageReference Include="System.Speech" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Práctica 4: biblioteca de controles con el componente TarjetaJuego -->
+    <ProjectReference Include="..\Catalogo.Componentes\Catalogo.Componentes.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Carátulas de los juegos: se copian junto al .exe (carpeta Caratulas).
+         La columna caratula de la tabla Juegos guarda el nombre del archivo. -->
+    <Content Include="Caratulas\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

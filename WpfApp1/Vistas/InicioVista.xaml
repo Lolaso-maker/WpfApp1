@@ -236,6 +236,100 @@
             </Grid>
 
 
+            <!-- CATÁLOGO (Práctica 4)
+                 Juegos de la tabla Juegos de MySQL. Por cada juego se crea en código una
+                 TarjetaJuego (biblioteca Catalogo.Componentes) dentro del WrapPanel
+                 PanelCatalogo, que es el equivalente WPF del FlowLayoutPanel. -->
+            <Grid Margin="0,40,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Catálogo" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/>
+                        <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="10" Padding="9,2" Margin="10,2,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="ContadorCatalogo" Text="0" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentLightBrush}"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource SectionSubtitle}">
+                        <Run Text="Juegos a la venta. Añádelos al carrito con el botón o con la voz: di"/>
+                        <Run Text="«ayuda»" Foreground="{StaticResource AccentLightBrush}"/>
+                        <Run Text="para ver las órdenes."/>
+                    </TextBlock>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+
+                    <!-- Búsqueda hecha con la voz («buscar ...»). La ✕ la quita. -->
+                    <Border x:Name="FiltroCatalogo"
+                            Visibility="Collapsed"
+                            Background="{StaticResource AccentSoftBrush}"
+                            BorderBrush="#3A2F7A"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="12,0,4,0"
+                            Height="36"
+                            Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource AccentLightBrush}"/>
+                            <TextBlock x:Name="FiltroCatalogoTexto" FontSize="13" Foreground="{StaticResource TextBrush}"
+                                       Margin="8,0,6,0" VerticalAlignment="Center"/>
+                            <Button Style="{StaticResource PlainButton}" Padding="8,6" Click="QuitarFiltro_Click" ToolTip="Mostrar todo el catálogo">
+                                <TextBlock Text="&#xE711;" Style="{StaticResource Icon}" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <Button Style="{StaticResource ToolbarButton}" Click="Actualizar_Click" ToolTip="Volver a leer los juegos de la base de datos">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="13"/>
+                            <TextBlock Text="Actualizar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel>
+                <!-- Cargando / error / sin juegos -->
+                <Border x:Name="EstadoCatalogo"
+                        Style="{StaticResource Panel}"
+                        Padding="24"
+                        Margin="0,0,0,8"
+                        Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="EstadoCatalogoFondoIcono" Width="44" Height="44" CornerRadius="12" Background="{StaticResource AccentSoftBrush}">
+                            <TextBlock x:Name="EstadoCatalogoIcono" Text="&#xE895;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource AccentLightBrush}"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="EstadoCatalogoTitulo" Text="Cargando el catálogo…" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="EstadoCatalogoTexto" Text="Leyendo los juegos de la base de datos."
+                                       FontSize="13" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+
+                        <Button x:Name="BotonReintentar"
+                                Grid.Column="2"
+                                Style="{StaticResource PrimarySmallButton}"
+                                Content="Reintentar"
+                                Click="Actualizar_Click"
+                                VerticalAlignment="Center"
+                                Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+
+                <!-- Tarjetas del catálogo (se crean en InicioVista.xaml.cs) -->
+                <WrapPanel x:Name="PanelCatalogo" Margin="-8,0"/>
+            </StackPanel>
+
+
             <!-- CONTINUAR JUGANDO -->
             <StackPanel Margin="0,40,0,14">
                 <TextBlock Text="Continuar jugando" Style="{StaticResource SectionTitle}"/>
